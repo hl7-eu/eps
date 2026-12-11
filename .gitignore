@@ -48,3 +48,5 @@ __pycache__/
 ############################
 .index.db
 .index.json
+_build.bat
+_build.sh
