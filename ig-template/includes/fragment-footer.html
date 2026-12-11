@@ -1,5 +1,17 @@
-          {{site.data.stringsBase[include.lang]['Links']}}: <a style="color: var(--footer-hyperlink-text-color)" href="{{site.data.info.assets}}toc.html">{{site.data.stringsBase[include.lang]['TableOfContents']}}</a> |
-                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">{{site.data.stringsBase[include.lang]['QAReport']}}</a> |
-                 <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="https://jira.hl7.org">Propose a change<img alt="external" style="vertical-align: baseline" src="external.png"/></a>
-                 {% for feedbacklink in site.data.features.feedback %}{% if feedbacklink.dashboard %} | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{feedbacklink.dashboard.url}}">{{feedbacklink.dashboard.label}}</a>{% endif %}{% endfor %}
-                 <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="{{site.data.fhir.path}}license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a>
+<div style="color: #333333">
+
+  {%- comment -%}
+  Based on the fhir2.base.template footer: labels come from the template
+  translations, values from the IG are escaped, and pages are published in a
+  language folder (e.g. en/), so files at the root of the output, such as the
+  QA report and the images supplied by the publisher, are reached with ../
+  {%- endcomment %}
+  {{site.data.stringsBase[include.lang]['Links'] | escape_once}}: <a style="color: var(--footer-hyperlink-text-color)" href="{{site.data.info.assets | escape}}toc.html">{{site.data.stringsBase[include.lang]['TableOfContents'] | escape_once}}</a> |
+  <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">{{site.data.stringsBase[include.lang]['QAReport'] | escape_once}}</a>
+  {% for feedbacklink in site.data.features.feedback %}{% if feedbacklink.dashboard %}{% comment %}IG-supplied link: only http, https, mailto or relative{% endcomment %}{% assign dashUrl = feedbacklink.dashboard.url | strip %}{% assign linkScheme = dashUrl | split: ':' | first | downcase %}{% if dashUrl contains ':' and linkScheme != 'http' and linkScheme != 'https' and linkScheme != 'mailto' %}{% assign dashUrl = '' %}{% endif %}{% if dashUrl != '' %} | <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="{{dashUrl | escape}}">{{feedbacklink.dashboard.label | escape}}</a>{% endif %}{% endif %}{% endfor %}
+  <a style="color: var(--footer-hyperlink-text-color)" rel="license" href="{{site.data.fhir.path | escape}}license.html"><img style="border-style: none;"
+      alt="CC0" src="../cc0.png" /></a>
+  <a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="https://jira.hl7.org">Propose a change<img alt="external"
+      style="vertical-align: baseline" src="../external.png" /></a>
+
+</div>

@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <div xmlns="http://www.w3.org/1999/xhtml">
     {% include variables.html %}
-  <head>
-    <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
-    <title>EHDSTravelHistory -> ObservationTravelEuEps</title>
-  </head>
-  <body>
     <div class="model-map-block">
       <div class="callout-wrapper">
         <div class="callout-box">
@@ -136,5 +131,4 @@
     <p style="margin-top:2rem;color:#555;">
       Return to overview: <a href="modelmap.html">EHDS Logical Models -> FHIR Profiles</a>
     </p>
-  </body>
 </div>
